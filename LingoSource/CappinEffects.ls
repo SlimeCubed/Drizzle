@@ -5,7 +5,7 @@ global blobSize, growOnWalls, needsAttach
 on applyFezTree me, screenX, screenY, effectStrength
   treeLayer = 0
   
-  case lrSup of --["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of 
     "All":
       treeLayer = randomRange(8, 10)
     "1":
@@ -18,6 +18,8 @@ on applyFezTree me, screenX, screenY, effectStrength
       treeLayer = randomRange(8, 10)
     "2:nd and 3:rd":
       treeLayer = randomRange(13, 20)
+    "1:st and 3:rd":
+      if random(2) = 1 then treeLayer = randomRange(8, 10) else treeLayer = randomRange(23, 29)
     otherwise:
       treeLayer = randomRange(8, 13)
   end case
@@ -46,7 +48,7 @@ on applyBrainGrowers me, screenX: number, screenY: number, amount: number, upsid
   layerMin = 0
   layerMax = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layerMin = 0
       layerMax = 29
@@ -65,6 +67,14 @@ on applyBrainGrowers me, screenX: number, screenY: number, amount: number, upsid
     "2:nd and 3:rd":
       layerMin = 10
       layerMax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        layerMin = 0
+        layerMax = 6
+      else
+        layerMin = 20
+        layerMax = 29
+      end if
     otherwise:
       layerMin = 0
       layerMax = 29
@@ -294,7 +304,7 @@ on applyMeatBlobs me, screenX, screenY, amount
   layerMin = 0
   layerMax = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layerMin = 0
       layerMax = 29
@@ -313,6 +323,14 @@ on applyMeatBlobs me, screenX, screenY, amount
     "2:nd and 3:rd":
       layerMin = 10
       layerMax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        layerMin = 0
+        layerMax = 6
+      else
+        layerMin = 20
+        layerMax = 29
+      end if
     otherwise:
       layerMin = 0
       layerMax = 29

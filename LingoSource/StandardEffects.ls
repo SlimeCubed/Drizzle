@@ -9,38 +9,38 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
   affop = effectr.affectOpenAreas
   fc = affop + (1.0-affop)* (     solidAfaMv(point(q2,c2), 3)   )
   
+  -- Refactored from https://github.com/Rain-World-Modding/CommunityEditor/blob/b2e588690f4dc0b4021b44151820954d653615b4/Scripts/StandardEffects.ls#L6
+  dmin = 0
+  dmax = 29
+  case lrSup of
+    "1":
+      dmin = 0
+      dmax = 9
+    "2":
+      dmin = 10
+      dmax = 19
+    "3":
+      dmin = 20
+      dmax = 29
+    "1:st and 2:nd":
+      dmin = 0
+      dmax = 19
+    "2:nd and 3:rd":
+      dmin = 10
+      dmax = 29
+  end case
+
   repeat with d = 1 to 30
     lr = 30-d
-    case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-      "All":
-        --lrb = lr
-        dmin = 0
-        dmax = 29
-      "1":
-        --lrb = restrict(lr, 0, 9)
+    if lrSup = "1:st and 3:rd" then
+      if lr < 15 then
         dmin = 0
         dmax = 9
-      "2":
-        --lrb = restrict(lr, 10, 19)
-        dmin = 10
-        dmax = 19
-      "3":
-        --lrb = restrict(lr, 20, 29)
+      else
         dmin = 20
         dmax = 29
-      "1:st and 2:nd":
-        --lrb = restrict(lr, 0, 19)
-        dmin = 0
-        dmax = 19
-      "2:nd and 3:rd":
-        --lrb = restrict(lr, 10, 29)
-        dmin = 10
-        dmax = 29
-      otherwise:
-        --lrb = lr
-        dmin = 0
-        dmax = 29
-    end case
+      end if
+    end if
     if (lr = 9)or(lr=19) then
       lraddc = 1+(d>9)+(d>19)
       sld = (solidMtrx[q2][c2][lraddc])
@@ -148,27 +148,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if (effectIn3D) then
               nwLr = get3DLr(lr)
             else
-              case lrSup of
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
-            end if
-            if (nwLr > 29) then
-              nwLr = 29
-            else if (nwLr < 0) then
-              nwLr = 0
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             strnwlr = string(nwLr)
             layernwlr = member("layer" & strnwlr).image
@@ -295,28 +275,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if  effectIn3D then
               nwLr = get3DLr(lr)
             else
-              -- nwLr = lr
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr, dmin, dmax)
             end if
             strnwlr = string(nwLr)
             rustdot = member("rustDot").image
@@ -338,27 +297,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if  effectIn3D then
               nwLr = get3DLr(lr)
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             strnwlr = string(nwLr)
             layernwlr = member("layer" & strnwlr).image
@@ -401,27 +340,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if  effectIn3D then
               nwLr = get3DLr(lr)
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             strnwlr = string(nwLr)
             layernwlr = member("layer" & strnwlr).image
@@ -457,27 +376,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if  effectIn3D then
               nwLr = get3DLr(lr)
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             if nwLr <= 9 then
               str = 1
@@ -523,45 +422,11 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
         "Erode":
           if (cl <> DRWhite) then
             if(random(6)>1)then
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
+              nwLr = lr
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr + 1, 0, 29)
-                "1":
-                  nwLr = restrict(lr + 1, 0, 9)
-                "2":
-                  nwLr = restrict(lr + 1, 10, 19)
-                "3":
-                  nwLr = restrict(lr + 1, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr + 1, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr + 1, 10, 29)
-                otherwise:
-                  nwLr = restrict(lr + 1, 0, 29)
-              end case
+              nwLr = lr + 1
             end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
-            end if
+            nwLr = restrict(nwLr, dmin, dmax)
             layernwlr = member("layer"&string(nwLr)).image
             rustdot = member("rustDot").image
             repeat with a = 1 to 6
@@ -574,45 +439,11 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
         "Sand":
           if (cl <> DRWhite) then
             if (random(6) > 1) then
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
+              nwLr = lr
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr + 1, 0, 29)
-                "1":
-                  nwLr = restrict(lr + 1, 0, 9)
-                "2":
-                  nwLr = restrict(lr + 1, 10, 19)
-                "3":
-                  nwLr = restrict(lr + 1, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr + 1, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr + 1, 10, 29)
-                otherwise:
-                  nwLr = restrict(lr + 1, 0, 29)
-              end case
+              nwLr = lr + 1
             end if
-            if (nwLr > 29) then
-              nwLr = 29
-            else if (nwLr < 0) then
-              nwLr = 0
-            end if
+            nwLr = restrict(nwLr, dmin, dmax)
             strnwlr = string(nwLr)
             layernwlr = member("layer" & strnwlr).image
             if (gdIndLayer = "A") then
@@ -654,45 +485,11 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
         "Super Erode":
           if (cl <> DRWhite) then
             if(random(40 + 4 * lr * (lr > 19))>1)then
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
+              nwLr = lr
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -2 + random(3), 0, 29)
-                "1":
-                  nwLr = restrict(lr -2 + random(3), 0, 9)
-                "2":
-                  nwLr = restrict(lr -2 + random(3), 10, 19)
-                "3":
-                  nwLr = restrict(lr -2 + random(3), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -2 + random(3), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -2 + random(3), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -2 + random(3), 0, 29)
-              end case
+              nwLr = lr -2 + random(3)
             end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
-            end if
+            nwLr = restrict(nwLr, dmin, dmax)
             layernwlr = member("layer"&string(nwLr)).image
             ermask = member("SuperErodeMask").image
             repeat with a = 1 to 6
@@ -703,45 +500,11 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
           
         "Ultra Super Erode":
           if(random(40 + 4 * lr * (lr > 19))>1)then
-            case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-              "All":
-                nwLr = lr
-              "1":
-                nwLr = restrict(lr, 0, 9)
-              "2":
-                nwLr = restrict(lr, 10, 19)
-              "3":
-                nwLr = restrict(lr, 20, 29)
-              "1:st and 2:nd":
-                nwLr = restrict(lr, 0, 19)
-              "2:nd and 3:rd":
-                nwLr = restrict(lr, 10, 29)
-              otherwise:
-                nwLr = lr
-            end case
+            nwLr = lr
           else
-            case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-              "All":
-                nwLr = restrict(lr -2 + random(3), 0, 29)
-              "1":
-                nwLr = restrict(lr -2 + random(3), 0, 9)
-              "2":
-                nwLr = restrict(lr -2 + random(3), 10, 19)
-              "3":
-                nwLr = restrict(lr -2 + random(3), 20, 29)
-              "1:st and 2:nd":
-                nwLr = restrict(lr -2 + random(3), 0, 19)
-              "2:nd and 3:rd":
-                nwLr = restrict(lr -2 + random(3), 10, 29)
-              otherwise:
-                nwLr = restrict(lr -2 + random(3), 0, 29)
-            end case
+            nwLr = lr -2 + random(3)
           end if
-          if nwLr > 29 then
-            nwLr = 29
-          else if nwLr < 0 then
-            nwLr = 0
-          end if
+          nwLr = restrict(nwLr, dmin, dmax)
           blob = member("Blob").image
           layernwlr = member("layer"&string(nwLr)).image
           repeat with a = 1 to 6 then
@@ -799,27 +562,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if  effectIn3D then
               nwLr = get3DLr(lr)
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             strnwlr = string(nwLr)
             layernwlr = member("layer"&strnwlr).image
@@ -913,45 +656,10 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if (effectIn3D) then
               nwLr = get3DLr(lr)
             else
-              case lrSup of
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             if((lr > 6)and(nwLr <= 6))or((nwLr > 6)and(lr <= 6))then
-              case lrSup of
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
-            end if
-            if (nwLr > 29) then
-              nwLr = 29
-            else if (nwLr < 0) then
-              nwLr = 0
+              nwLr = restrict(lr, dmin, dmax)
             end if
             nwRect = rct + rect(0, 0, 0, mvDown)
             strnwlr = string(nwLr)
@@ -984,45 +692,10 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
             if effectIn3D then
               nwLr = get3DLr(lr)
             else
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-                "1":
-                  nwLr = restrict(lr -1 + random(2), 0, 9)
-                "2":
-                  nwLr = restrict(lr -1 + random(2), 10, 19)
-                "3":
-                  nwLr = restrict(lr -1 + random(2), 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr -1 + random(2), 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr -1 + random(2), 10, 29)
-                otherwise:
-                  nwLr = restrict(lr -1 + random(2), 0, 29)
-              end case
+              nwLr = restrict(lr -1 + random(2), dmin, dmax)
             end if
             if((lr > 6)and(nwLr <= 6))or((nwLr > 6)and(lr <= 6))then
-              case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
-                "All":
-                  nwLr = lr
-                "1":
-                  nwLr = restrict(lr, 0, 9)
-                "2":
-                  nwLr = restrict(lr, 10, 19)
-                "3":
-                  nwLr = restrict(lr, 20, 29)
-                "1:st and 2:nd":
-                  nwLr = restrict(lr, 0, 19)
-                "2:nd and 3:rd":
-                  nwLr = restrict(lr, 10, 29)
-                otherwise:
-                  nwLr = lr
-              end case
-            end if
-            if nwLr > 29 then
-              nwLr = 29
-            else if nwLr < 0 then
-              nwLr = 0
+              nwLr = restrict(lr, dmin, dmax)
             end if
             strnwlr = string(nwLr)
             destroyImg = member("destructiveMeltDestroy").image
@@ -1083,7 +756,7 @@ on applyStandardErosion me, q, c, eftc, tp, effectr
 end
 
 on get3DLr(lr)
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       nwLr = restrict(lr -2 + random(3), 0, 29)
     "1":
@@ -1096,6 +769,12 @@ on get3DLr(lr)
       nwLr = restrict(lr -2 + random(3), 0, 19)
     "2:nd and 3:rd":
       nwLr = restrict(lr -2 + random(3), 10, 29)
+    "1:st and 3:rd":
+      if lr < 15 then
+        nwLr = restrict(lr -2 + random(3), 0, 9)
+      else
+        nwLr = restrict(lr -2 + random(3), 20, 29)
+      end if
     otherwise:
       nwLr = restrict(lr -2 + random(3), 0, 29)
   end case
@@ -1103,11 +782,6 @@ on get3DLr(lr)
     nwLr = 6
   else if (lr = 5) and (nwLr = 6) then
     nwLr = 5
-  end if
-  if (nwLr > 29) then
-    return 29
-  else if (nwLr < 0) then
-    return 0
   end if
   return nwLr
 end 
@@ -1156,7 +830,7 @@ on applyStandardPlant me, q, c, eftc, tp
     "Og Grass":
       amount = 7
   end case
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lsL = [1,2,3]
     "1":
@@ -1169,6 +843,8 @@ on applyStandardPlant me, q, c, eftc, tp
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1;st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case
@@ -1622,6 +1298,13 @@ on apply3Dsprawler me, q, c, effc
     "2:nd and 3:rd":
       layer = random(2) + 1
       lrRange = [6, 29]
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        layer = 1
+      else
+        layer = 3
+        lrRange = [6, 29]
+      end if
     otherwise:
       layer = random(3)
       lrRange = [0, 29]
@@ -1980,6 +1663,13 @@ on applyInverse3Dsprawler me, q, c, effc
     "2:nd and 3:rd":
       layer = random(2) + 1
       lrRange = [6, 29]
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        layer = 1
+      else
+        layer = 3
+        lrRange = [6, 29]
+      end if
     otherwise:
       layer = random(3)
       lrRange = [0, 29]

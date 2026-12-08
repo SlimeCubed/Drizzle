@@ -358,7 +358,7 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 130)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "Yes"])
       
@@ -372,7 +372,7 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 200)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "Yes"])
       
@@ -380,13 +380,13 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 200)
       ef.addProp(#affectOpenAreas, 0.05)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "SlimeX3":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 130*3)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "Yes"])
       
@@ -394,20 +394,20 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 130)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Melt":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "No"])
       
     "Rust":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.2)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "No"])
       
@@ -415,7 +415,7 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.3)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "No"])
       
@@ -423,7 +423,7 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.3)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "EffectColor2"])
       
@@ -431,12 +431,12 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 20)
       ef.addProp(#affectOpenAreas, 0.2)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       
     "Ivy":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Color Intensity", ["High", "Medium", "Low", "None", "Random"], "Medium"])
       ef.options.add(["Fruit Density", ["High", "Medium", "Low", "None"], "None"])
@@ -447,51 +447,51 @@ on newEffect me
     "Little Flowers":
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Detail Color", ["Color1", "Color2", "Dead"], "Color2"])
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Rotate", ["Off", "On"], "Off"])
       
     "Erode":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 80)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Sand":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 80)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "None"])
       
     "Super Erode":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Ultra Super Erode":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 60)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Roughen":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 30)
       ef.addProp(#affectOpenAreas, 0.05)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Impacts":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 75)
       ef.addProp(#affectOpenAreas, 0.05)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Super Melt":
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 50)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "No"])
       
@@ -499,60 +499,60 @@ on newEffect me
       ef.tp = "standardErosion"
       ef.addProp(#repeats, 50)
       ef.addProp(#affectOpenAreas, 0.5)
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["3D", ["Off", "On"], "Off"])
       ef.options.add(["Affect Gradients and Decals", ["Yes", "No"], "No"])
       
     "Rubble", "Wire Bunches":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Colored Rubble":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "EffectColor2"])
       
     "Fungi Flowers", "Lighthouse Flowers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       
     "Colored Fungi Flowers", "Colored Lighthouse Flowers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       
     "Foliage", "High Grass", "High Fern", "Mistletoe", "Reeds", "Lavenders", "Spindles", "Box Grubs":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       
     "Ring Chains":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "None"])
       
     "Assorted Trash":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "None"])
       
       
     "Fez Tree":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.crossScreen = 1
       
     "Meat Blobs":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Blob Size", ["Big", "Medium", "Small"], "Big"])
       ef.options.add(["Should grow on layer behind", ["Yes", "No"], "No"])
       ef.options.add(["Needs to be attached to walls", ["Yes", "No"], "Yes"])
       
     "Brain Growers", "Upside Down Brain Growers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Dead"])
       ef.crossScreen = 1
       
       
     "Fern", "Giant Mushroom", "Sprawlbush", "featherFern", "Fungus Tree", "Sprawlroots", "Fungus Roots", "Mama Orblings", "Mushroom Colonies":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       
     "Root Grass", "Growers", "Cacti", "Rain Moss", "Dense Mold", "Seed Pods", "Dandelions", "Grass", "Arm Growers", "Horse Tails", "Circuit Plants", "Storm Plants", "Feather Plants", "Mini Growers", "Left Facing Kelp", "Right Facing Kelp", "Club Moss", "Moss Wall", "Mixed Facing Kelp", "Bubble Grower", "Seed Grass", "Hyacinths", "Orb Plants", "Lollipop Mold", "Og Grass", "Orblings", "Ripcords", "Cross Roses":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       
       if(["Arm Growers", "Growers", "Mini Growers", "Left Facing Kelp", "Right Facing Kelp", "Mixed Facing Kelp", "Bubble Grower", "Coral Growers", "Leaf Growers", "Meat Growers", "Orblings"].getPos( ef.nm ) > 0 )then
@@ -561,7 +561,7 @@ on newEffect me
       end if
       
     "Rollers", "Thorn Growers", "Horror Growers", "Garbage Spirals", "Spinets", "Small Springs", "Fuzzy Growers", "Coral Growers", "Leaf Growers", "Meat Growers", "Thunder Growers", "Ice Growers", "Grass Growers", "Fancy Growers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
@@ -575,47 +575,47 @@ on newEffect me
       ef.crossScreen = 1
       
     "Cobwebs":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "None"])
       ef.options.add(["Color Intensity", ["High", "Medium", "Low", "None"], "Medium"])
       ef.crossScreen = 1
       
     "Fingers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Dead"])
       ef.options.add(["Finger Thickness", ["Small", "Medium", "FAT", "Random"], "Medium"])
       ef.options.add(["Finger Length", ["Short", "Medium", "Tall", "Random"], "Medium"])
       
     "Head Lamp", "Ceiling Lamp":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Dead"])
       ef.options.add(["Lamp Color", ["Color1", "Color2", "Dead"], "Dead"])
       
     "Wires":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Fatness", ["1px", "2px", "3px", "random"], "2px"])
       crossScreen = 1
       
     "Chains":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Size", ["Small", "FAT"], "Small"])
       ef.crossScreen = 1
       
     "Colored Wires":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Fatness", ["1px", "2px", "3px", "random"], "2px"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "EffectColor2"])
       crossScreen = 1
       
     "Colored Chains":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Size", ["Small", "FAT"], "Small"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "EffectColor2"])
       ef.crossScreen = 1
       
     "Mushroom Stubs":
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Mushroom Size", ["Small", "Medium", "Random"], "Medium"])
       ef.options.add(["Mushroom Width", ["Small", "Medium", "Wide", "Random"], "Medium"])
       
@@ -626,51 +626,51 @@ on newEffect me
       fillWith = 100
       
     "DarkSlime":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Hang Roots", "Thick Roots", "Shadow Plants":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
       
     "Colored Hang Roots", "Colored Thick Roots":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
       
     "Colored Shadow Plants":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
       
     "Root Plants":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
       
     "Restore As Scaffolding":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Restore As Pipes":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Ceramic Chaos":
       ef.options.add(["Ceramic Color", ["None", "Colored"], "Colored"])
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "DaddyCorruption":
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Wastewater Mold":
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Corruption No Eye", "Slag":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       
     "Stained Glass Properties":
       ef.options.add(["Variation", ["1", "2", "3"], "1"])
@@ -678,13 +678,13 @@ on newEffect me
       ef.options.add(["Color 2", ["EffectColor1", "EffectColor2", "None"], "EffectColor2"])
       
     "Grape Roots", "Hand Growers":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Color2"])
       ef.options.add(["Require In-Bounds", ["Yes", "No"], ["No", "Yes"][getBoolConfig("Sky roots fix") + 1]])
       ef.crossScreen = 1
       
     "Spud Buds":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Dead"])
       ef.options.add(["Frond Size", ["None", "Small", "Large"], "Large"])
       ef.options.add(["Frond Color", ["Color1", "Color2", "Dead"], "Color2"])
@@ -692,13 +692,13 @@ on newEffect me
       ef.crossScreen = 1
       
     "Cables":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Fatness", ["1px", "2px", "3px", "random"], "2px"])
       ef.options.add(["Effect Color", ["EffectColor1", "EffectColor2", "None"], "None"])
       crossScreen = 1
       
     "Smoke Weeds":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       ef.options.add(["Color", ["Color1", "Color2", "Dead"], "Dead"])
       ef.options.add(["Head Size", ["Small", "Large", "GIANT"], "Large"])
       ef.options.add(["Flowers", ["Off", "On"], "Off"])
@@ -709,15 +709,15 @@ on newEffect me
       ef.options.add(["Mode", ["Increase", "Decrease"], "Increase"])
 
     "Pattern Chaos":
-      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+      ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       ef.options.add(["Noise Smoothness", ["1", "2", "3", "4"], "1"])
       
     otherwise:
       if gCustomEffects.getPos(ef.nm) > 0 then
         if origEf.tp = "individual" or origEf.tp = "individualHanger" or origEf.tp = "individualClinger" then
-          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
         else
-          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
         end if
         
         if origEf.findPos("pickColor") then

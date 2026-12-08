@@ -2874,27 +2874,24 @@ on drawCeramicTypeTile(mat, tl, layer, frntImg)
   
   repeat with q = 1 to gEEprops.effects.count then
     if(gEEprops.effects[q].nm = "Ceramic Chaos")then
-      case gEEprops.effects[q].options[3][3] of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+      validLayers = [ 1, 2, 3 ]
+      case gEEprops.effects[q].options[3][3] of
         "1":
-          dmin = 1
-          dmax = 1
+          validLayers = [ 1 ]
         "2":
-          dmin = 2
-          dmax = 2
+          validLayers = [ 2 ]
         "3":
-          dmin = 3
-          dmax = 3
+          validLayers = [ 3 ]
         "1:st and 2:nd":
-          dmin = 1
-          dmax = 2
+          validLayers = [ 1, 2 ]
         "2:nd and 3:rd":
-          dmin = 2
-          dmax = 3
+          validLayers = [ 2, 3 ]
+        "1:st and 3:rd":
+          validLayers = [ 1, 3 ]
         otherwise:
-          dmin = 1
-          dmax = 3
+          validLayers = [ 1, 2, 3 ]
       end case
-      if (layer >= dmin) and (layer <= dmax) then
+      if validLayers.getPos(layer) > 0 then
         if(gEEprops.effects[q].mtrx[tl.loch][tl.locv] > chaos)then
           chaos = gEEprops.effects[q].mtrx[tl.loch][tl.locv]
         end if
@@ -3126,27 +3123,24 @@ on drawCeramicATypeTile(mat, tl, layer, frntImg)
   
   repeat with q = 1 to gEEprops.effects.count then
     if(gEEprops.effects[q].nm = "Ceramic Chaos")then
-      case gEEprops.effects[q].options[3][3] of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+      validLayers = [ 1, 2, 3 ]
+      case gEEprops.effects[q].options[3][3] of
         "1":
-          dmin = 1
-          dmax = 1
+          validLayers = [ 1 ]
         "2":
-          dmin = 2
-          dmax = 2
+          validLayers = [ 2 ]
         "3":
-          dmin = 3
-          dmax = 3
+          validLayers = [ 3 ]
         "1:st and 2:nd":
-          dmin = 1
-          dmax = 2
+          validLayers = [ 1, 2 ]
         "2:nd and 3:rd":
-          dmin = 2
-          dmax = 3
+          validLayers = [ 2, 3 ]
+        "1:st and 3:rd":
+          validLayers = [ 1, 3 ]
         otherwise:
-          dmin = 1
-          dmax = 3
+          validLayers = [ 1, 2, 3 ]
       end case
-      if (layer >= dmin) and (layer <= dmax) then
+      if validLayers.getPos(layer) > 0 then
         if(gEEprops.effects[q].mtrx[tl.loch][tl.locv] > chaos)then
           chaos = gEEprops.effects[q].mtrx[tl.loch][tl.locv]
         end if
@@ -3351,27 +3345,24 @@ on drawCeramicBTypeTile(mat, tl, layer, frntImg)
   
   repeat with q = 1 to gEEprops.effects.count then
     if(gEEprops.effects[q].nm = "Ceramic Chaos")then
-      case gEEprops.effects[q].options[3][3] of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+      validLayers = [ 1, 2, 3 ]
+      case gEEprops.effects[q].options[3][3] of
         "1":
-          dmin = 1
-          dmax = 1
+          validLayers = [ 1 ]
         "2":
-          dmin = 2
-          dmax = 2
+          validLayers = [ 2 ]
         "3":
-          dmin = 3
-          dmax = 3
+          validLayers = [ 3 ]
         "1:st and 2:nd":
-          dmin = 1
-          dmax = 2
+          validLayers = [ 1, 2 ]
         "2:nd and 3:rd":
-          dmin = 2
-          dmax = 3
+          validLayers = [ 2, 3 ]
+        "1:st and 3:rd":
+          validLayers = [ 1, 3 ]
         otherwise:
-          dmin = 1
-          dmax = 3
+          validLayers = [ 1, 2, 3 ]
       end case
-      if (layer >= dmin) and (layer <= dmax) then
+      if validLayers.getPos(layer) > 0 then
         if(gEEprops.effects[q].mtrx[tl.loch][tl.locv] > chaos)then
           chaos = gEEprops.effects[q].mtrx[tl.loch][tl.locv]
         end if

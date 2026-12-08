@@ -17,6 +17,8 @@ on ApplySideKelp(me, q, c)
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
   end case
   lr = 1 + (d > 9) + (d > 19)
   blnd = 1
@@ -98,6 +100,8 @@ on ApplyFlipSideKelp(me, q, c)
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
   end case
   lr = 1 + (d > 9) + (d > 19)
   blnd = 1
@@ -179,6 +183,8 @@ on ApplyMixKelp(me, q, c)
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
   end case
   lr = 1 + (d > 9) + (d > 19)
   blnd = 1
@@ -263,6 +269,8 @@ on ApplyBubbleGrower(me, q, c)
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
   end case
   lr = 1 + (d > 9) + (d > 19)
   if (gLEprops.matrix[q2][c2][lr][1] = 0) then
@@ -372,6 +380,14 @@ on applyClubMoss me, q, c, amount
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29
@@ -465,6 +481,14 @@ on applyMossWall me, q, c, amount
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29

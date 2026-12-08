@@ -18,6 +18,8 @@ on applyWLPlant(me, q, c)
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1:st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case
@@ -180,7 +182,7 @@ on applyMiniGrowers me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -193,6 +195,8 @@ on applyMiniGrowers me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -248,7 +252,7 @@ on ApplySpinets me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -261,6 +265,8 @@ on ApplySpinets me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -367,10 +373,11 @@ on applyColoredHangRoots me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
+  -- TODO: Consider re-adding frontWall / backWall
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -385,6 +392,8 @@ on applyColoredHangRoots me, q, c, eftc
       -- frontWall = 1 
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
       -- frontWall = 1 
@@ -461,7 +470,7 @@ on applyColoredThickRoots me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -482,6 +491,14 @@ on applyColoredThickRoots me, q, c, eftc
     "2:nd and 3:rd":
       d = random(20)-1 + 10
       frontWall = 10
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(10)-1
+        backWall = 9
+      else
+        d = random(10) - 1 + 20
+        frontWall = 20
+      end if
     otherwise:
       d = random(30)-1
       -- frontWall = 1
@@ -606,7 +623,7 @@ on applyColoredShadowPlants me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -627,6 +644,14 @@ on applyColoredShadowPlants me, q, c, eftc
     "2:nd and 3:rd":
       d = random(20)-1 + 10
       frontWall = 10
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(9)-1
+        backWall = 9
+      else
+        d = random(10) - 1 + 20
+        frontWall = 20
+      end if
     otherwise:
       d = random(30)-1
       -- frontWall = 1
@@ -778,7 +803,7 @@ on applyRootPlants me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -799,6 +824,14 @@ on applyRootPlants me, q, c, eftc
     "2:nd and 3:rd":
       d = random(20)-1 + 10
       frontWall = 10
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(9)-1
+        backWall = 9
+      else
+        d = random(10) - 1 + 20
+        frontWall = 20
+      end if
     otherwise:
       d = random(30)-1
       -- frontWall = 1
@@ -932,6 +965,14 @@ on applyWastewaterMold me, q, c, amount
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29
@@ -1015,7 +1056,7 @@ on applyFlowers me, q, c, amount
   
   mdPnt = giveMiddleOfTile(point(q,c))
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       dmin = 0
       dmax = 29
@@ -1034,6 +1075,14 @@ on applyFlowers me, q, c, amount
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29
@@ -1145,6 +1194,8 @@ on applyColoredWires me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -1244,6 +1295,8 @@ on applyColoredChains me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -1384,6 +1437,8 @@ on applyRingChains me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -1530,6 +1585,8 @@ on applyColoredFungiFlower me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1613,6 +1670,8 @@ on applyColoredLHFlower me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1666,6 +1725,8 @@ on applyAssortedTrash me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1726,6 +1787,14 @@ on applyResRoots me, q, c
     "2:nd and 3:rd":
       lrmin = 2
       lrmax = 3
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        lrmin = 1
+        lrmax = 1
+      else
+        lrmin = 3
+        lrmax = 3
+      end if
     otherwise:
       lrmin = 1 
       lrmax = 3
@@ -1795,6 +1864,8 @@ on applyFoliage me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1847,6 +1918,8 @@ on applyMistletoe me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1899,6 +1972,8 @@ on applyHighFern me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1951,6 +2026,8 @@ on applyHighGrass me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -2002,6 +2079,8 @@ on applySmallSprings me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case

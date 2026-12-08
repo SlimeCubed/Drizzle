@@ -6,7 +6,7 @@ on ApplyFancyGrower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -19,6 +19,8 @@ on ApplyFancyGrower me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -125,7 +127,7 @@ on ApplyIceGrower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -138,6 +140,8 @@ on ApplyIceGrower me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -244,7 +248,7 @@ on ApplyGrassGrower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -257,6 +261,8 @@ on ApplyGrassGrower me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
