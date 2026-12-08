@@ -89,6 +89,8 @@ on ApplyCustomStandardPlant (q, c, effectr, cEff, effGraf, repeatL, totalLayers)
       lsL = [1, 2]
     "2:nd and 3:rd":
       lsL = [2, 3]
+    "1:st and 3:rd":
+      lsL = [1, 3]
     otherwise:
       lsL = [1, 2, 3]
   end case
@@ -283,6 +285,8 @@ on ApplyCustomGrower (q, c, effectr, cEff, effGraf, repeatL, totalLayers)
         d = random(19)
       "2:nd and 3:rd":
         d = random(20) - 1 + 10
+      "1:st and 3:rd":
+        if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
       otherwise:
         d = random(29)
     end case
@@ -531,6 +535,8 @@ on ApplyCustomIndividual (q, c, effectr, cEff, effGraf, repeatL, totalLayers)
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -656,6 +662,9 @@ on ApplyCustomWall(q, c, effectr, cEff, effGraf, repeatL, totalLayers)
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      dmin = 0
+      dmax = 29
     otherwise:
       dmin = 0
       dmax = 29
@@ -689,6 +698,8 @@ on ApplyCustomWall(q, c, effectr, cEff, effGraf, repeatL, totalLayers)
     lr = 0
     cl = color(255,255,255)
     repeat with dp = dmin to dmax then
+      if (lrSup = "1:st and 3:rd") and (dp >= 10) and (dp <= 19) then next repeat
+
       rad = sz/2.0
       repeat with dr in [point(0,0), point(-1,0), point(0,-1), point(0,1), point(1,0)] then
         tempPt = point((pnt.locH + dr.locH*rad).integer, (pnt.locV + dr.locV*rad).integer)
@@ -719,7 +730,15 @@ on ApplyCustomWall(q, c, effectr, cEff, effGraf, repeatL, totalLayers)
     
     -- Now draw it if we can
     if canPlace = 1 and d > -1 then
-      d = restrict(d - 1 + random(2), dmin, dmax)
+      if (lrSup = "1:st and 3:rd") then
+        if d < 15 then
+          d = restrict(d - 1 + random(2), 0, 9)
+        else
+          d = restrict(d - 1 + random(2), 20, 29)
+        end if
+      else
+        d = restrict(d - 1 + random(2), dmin, dmax)
+      end if
       
       var = random(cEff.vars)
       if cEff.findPos("strengthAffectVar") then var = random(restrict((cEff.vars*(mtrx[q2][c2]-11+random(21))*0.01).integer, 1, cEff.vars))
@@ -812,6 +831,9 @@ on ApplyCustomEffTexture(q, c, effectr, cEff, effGraf)
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      dmin = 0
+      dmax = 29
     otherwise:
       dmin = 0
       dmax = 29
@@ -874,6 +896,7 @@ on ApplyCustomEffTexture(q, c, effectr, cEff, effGraf)
     
     placeCount = effSt * (0.2 + (0.8 * deepEffect)) * 0.01 * placeAmt * fc
     
+    if (lrSup = "1:st and 3:rd") and (lr >= 10) and (lr <= 19) then next repeat
     if (lr >= dmin) and (lr <= dmax) then
       repeat with placed = 1 to placeCount then
         pnt = giveMiddleOfTile(point(q,c)) + point(random(21)-11, random(21)-11)
@@ -900,8 +923,13 @@ on ApplyCustomEffTexture(q, c, effectr, cEff, effGraf)
           repeat with lcv = 0 to (cEff.pxlSz.locV - 1) then
             gtCl = effGraf.getPixel(lch + (var - 1) * cEff.pxlSz.locH, lcv + 1)
             if (gtCl <> DRWhite) then
-              repeat with lr2 = lr to restrict(lr + bleed, dmin, 29) then
-                
+              if (lrSup = "1:st and 3:rd") and lr > 15 then
+                lrr = restrict(lr + bleed, 20, 29)
+              else
+                lrr = restrict(lr + bleed, dmin, 29)
+              end if
+
+              repeat with lr2 = lr to lrr then
                 layerlr = layerImages[lr2 + 1]
                 layerlrA = layerImagesA[lr2 + 1]
                 layerlrB = layerImagesB[lr2 + 1]

@@ -4,7 +4,7 @@ global vertRepeater, r, gEEprops, solidMtrx, gLEprops, colr, colrDetail, colrInd
 on applyGrapeRoots me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -17,6 +17,8 @@ on applyGrapeRoots me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 10
     otherwise:
       d = random(30)-1
   end case
@@ -91,7 +93,7 @@ on applyHandGrowers me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
       dmin=1
@@ -99,7 +101,6 @@ on applyHandGrowers me, q, c, eftc
     "1":
       d = random(10)-1
       dmin=1
-      
       dmax=9
     "2":
       d = random(10)-1 + 10
@@ -114,10 +115,19 @@ on applyHandGrowers me, q, c, eftc
       dmin = 1
       dmax = 19
     "2:nd and 3:rd":
-      
       d = random(20)-1 + 10
       dmin = 20
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(10) - 1
+        dmin = 1
+        dmax = 9
+      else
+        d = random(10) - 1 + 10
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       d = random(30)-1
       dmin=1
@@ -283,7 +293,7 @@ end
 on applySpindle me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
       dmin = 6
@@ -308,6 +318,16 @@ on applySpindle me, q, c, eftc
       lr = random(2)+1
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        lr = 1
+        dmin = 6
+        dmax = 9
+      else
+        lr = 3
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       lr = random(3)
       dmin = 6
@@ -502,6 +522,8 @@ on applyWireBunch me, q, c, eftc
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1:st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case
@@ -728,6 +750,8 @@ on applyOrblings me, q, c
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1:st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case
@@ -841,6 +865,8 @@ on applyMamaOrblings me, q, c
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1:st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case

@@ -7,7 +7,8 @@ on applyDarkSlime me, q, c, effectR
   cls = [color(255, 0,0), color(0,255, 0), color(0,0,255)]
   
   fc = solidAfaMv(point(q2,c2), 1)
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  random13 = random(2)
+  case lrSup of
     "All":
       dmin = 0
       dmax = 29
@@ -26,12 +27,20 @@ on applyDarkSlime me, q, c, effectR
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random13 = 1 then
+        dmin = 0
+        dmax = 9
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29
   end case
   repeat with d = 0 to 29
-    case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+    case lrSup of
       "All":
         lr = d
       "1":
@@ -44,6 +53,12 @@ on applyDarkSlime me, q, c, effectR
         lr = restrict(d, 0, 19)
       "2:nd and 3:rd":
         lr = restrict(d, 10, 29)
+      "1:st and 3:rd":
+        if random13 = 1 then
+          lr = restrict(d, 0, 9)
+        else
+          lr = restrict(d, 20, 29)
+        end if
       otherwise:
         lr = d
     end case
@@ -95,7 +110,7 @@ on applyHugeFlower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -108,6 +123,8 @@ on applyHugeFlower me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -170,7 +187,7 @@ on ApplyArmGrower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -183,6 +200,8 @@ on ApplyArmGrower me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -268,7 +287,7 @@ on ApplyThornGrower me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(29)
     "1":
@@ -281,6 +300,8 @@ on ApplyThornGrower me, q, c, eftc
       d = random(19)
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
   end case
@@ -393,42 +414,31 @@ on ApplyGarbageSpiral me, q, c, eftc
   frontWall = 1
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  -- Changed from: https://github.com/Rain-World-Modding/CommunityEditor/blob/b2e588690f4dc0b4021b44151820954d653615b4/Scripts/JoarEffects.ls#L389
+  case lrSup of
     "All":
       d = random(29)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "1":
       d = random(9)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "2":
       d = random(10)-1 + 10
     "3":
       d = random(10)-1 + 20
     "1:st and 2:nd":
       d = random(19)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
   end case
+
+  if(d <= 5)then
+    backWall = 5
+  else if (d >= 6)then
+    frontWall = 6
+  end if
   lr = 1+(d>9)+(d>19)
   
   
@@ -592,42 +602,31 @@ on ApplyRoller me, q, c, eftc
   frontWall = 1
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"
+  -- Changed from: https://github.com/Rain-World-Modding/CommunityEditor/blob/b2e588690f4dc0b4021b44151820954d653615b4/Scripts/JoarEffects.ls#L588
+  case lrSup of
     "All":
       d = random(29)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "1":
       d = random(9)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "2":
       d = random(10)-1 + 10
     "3":
       d = random(10)-1 + 20
     "1:st and 2:nd":
       d = random(19)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
     otherwise:
       d = random(29)
-      if(d <= 5)then
-        backWall = 5
-      else if (d >= 6)then
-        frontWall = 6
-      end if
   end case
+
+  if(d <= 5)then
+    backWall = 5
+  else if (d >= 6)then
+    frontWall = 6
+  end if
   lr = 1+(d>9)+(d>19)
   
   
@@ -798,7 +797,7 @@ on applyHangRoots me, q, c, eftc
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -811,6 +810,8 @@ on applyHangRoots me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -871,7 +872,7 @@ on applyThickRoots me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -890,6 +891,14 @@ on applyThickRoots me, q, c, eftc
     "2:nd and 3:rd":
       d = random(20)-1 + 10
       frontWall = 10
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(10)-1
+        backWall=9
+      else
+        d = random(10)-1 + 20
+        frontWall = 20
+      end if
     otherwise:
       d = random(30)-1
   end case
@@ -1004,7 +1013,7 @@ on applyShadowPlants me, q, c, eftc
   frontWall = 0
   backWall = 29
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -1023,6 +1032,14 @@ on applyShadowPlants me, q, c, eftc
     "2:nd and 3:rd":
       d = random(20)-1 + 10
       frontWall = 10
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        d = random(10)-1
+        backWall = 9
+      else
+        d = random(10)-1 + 20
+        frontWall = 20
+      end if
     otherwise:
       d = random(30)-1
   end case
@@ -1195,7 +1212,7 @@ on applyDaddyCorruption me, q, c, amount
   
   extraHoleChance = 1
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       dmin = 0
       dmax = 29
@@ -1220,6 +1237,16 @@ on applyDaddyCorruption me, q, c, amount
       dmin = 10
       dmax = 29
       dmax2 = 26
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+        dmax2 = 6
+      else
+        dmin = 20
+        dmax = 29
+        dmax2 = 26
+      end if
     otherwise:
       dmin = 0
       dmax = 29
@@ -1321,6 +1348,14 @@ on applyCorruptionNoEye me, q, c, amount
     "2:nd and 3:rd":
       dmin = 10
       dmax = 29
+    "1:st and 3:rd":
+      if random(2) = 1 then
+        dmin = 0
+        dmax = 6
+      else
+        dmin = 20
+        dmax = 29
+      end if
     otherwise:
       dmin = 0
       dmax = 29
@@ -1396,7 +1431,7 @@ on applyWire(me, q, c, eftc)
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
   global gCurrentRenderCamera
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30) - 1
     "1":
@@ -1409,6 +1444,8 @@ on applyWire(me, q, c, eftc)
       d = random(20) - 1
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30) - 1
   end case
@@ -1479,7 +1516,7 @@ on applyChain me, q, c, eftc
   
   global gCurrentRenderCamera
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       d = random(30)-1
     "1":
@@ -1492,6 +1529,8 @@ on applyChain me, q, c, eftc
       d = random(20)-1
     "2:nd and 3:rd":
       d = random(20)-1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(10)-1 else d = random(10) - 1 + 20
     otherwise:
       d = random(30)-1
   end case
@@ -1619,7 +1658,7 @@ on applyFungiFlower me, q, c
   c2 = c + gRenderCameraTilePos.locV
   
   lr = 1
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layer = random(3)
     "1":
@@ -1632,6 +1671,8 @@ on applyFungiFlower me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1700,7 +1741,7 @@ on applyLHFlower me, q, c
   c2 = c + gRenderCameraTilePos.locV
   
   lr = 1
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layer = random(3)
     "1":
@@ -1713,6 +1754,8 @@ on applyLHFlower me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case
@@ -1762,7 +1805,7 @@ end
 
 on applyRestoreEffect me, q, c, q2, c2, eftc
   
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layers = [1,2,3]
     "1":
@@ -1775,6 +1818,8 @@ on applyRestoreEffect me, q, c, q2, c2, eftc
       layers = [1,2]
     "2:nd and 3:rd":
       layers = [2,3]
+    "1:st and 3:rd":
+      layers = [1,3]
     otherwise:
       layers = [1,2,3]
   end case
@@ -1931,7 +1976,7 @@ on applyBigPlant me, q, c
   c2 = c + gRenderCameraTilePos.locV
   
   lr = 1
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layer = random(3)
     "1":
@@ -1944,6 +1989,8 @@ on applyBigPlant me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2) + 1
+    "1:st and 3:rd":
+      if random(2) = 1 then layer = 1 else layer = 3
     otherwise:
       layer = random(3)
   end case

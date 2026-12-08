@@ -462,8 +462,8 @@ on versionFix me
           if op3[2] <> ["1", "2", "1:st and 2:nd"] then
             op3[2] = ["1", "2", "1:st and 2:nd"]
           end if
-        else if (op3[2] <> ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]) then
-          op3[2] = ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+        else if (op3[2] <> ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"]) then
+          op3[2] = ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"]
         end if
       else if (op3[1] = "Require In-Bounds") then
         srfOp = 1
@@ -503,14 +503,14 @@ on versionFix me
     if (lay = 0) and (["BlackGoo", "Super BlackGoo", "Stained Glass Properties"].getPos(ef.nm) = 0) then
       if (cEff <> VOID) then
         if cEff.tp = "individual" then
-          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
         else
-          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+          ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
         end if
       else if (["Fungi Flowers", "Lighthouse Flowers", "Colored Fungi Flowers", "Colored Lighthouse Flowers", "Fern", "Giant Mushroom", "Sprawlbush", "featherFern", "Fungus Tree", "Head Lamp"].getPos(ef.nm) > 0) then
-        ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "1"])
+        ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "1"])
       else
-        ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"], "All"])
+        ef.options.add(["Layers", ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"], "All"])
       end if
     end if
     

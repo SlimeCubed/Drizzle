@@ -239,6 +239,8 @@ on ApplyCobweb me, q, c
       d = random(19)
     "2:nd and 3:rd":
       d = random(20) - 1 + 10
+    "1:st and 3:rd":
+      if random(2) = 1 then d = random(9) else d = random(10) - 1 + 20
   end case
   lr = 1 + (d > 9) + (d > 19)
   
@@ -380,6 +382,8 @@ on ApplyFingers me, q, c
       lsL = [1,2]
     "2:nd and 3:rd":
       lsL = [2,3]
+    "1:st and 3:rd":
+      lsL = [1,3]
     otherwise:
       lsL = [1,2,3]
   end case

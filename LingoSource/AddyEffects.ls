@@ -6,7 +6,7 @@ global vertRepeater, r, gEEprops, solidMtrx, gLEprops, colr, colrDetail, colrInd
 on ApplyRipcords me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
     "1":
@@ -19,6 +19,8 @@ on ApplyRipcords me, q, c
       lr = random(2)
     "2:nd and 3:rd":
       lr = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       lr = random(3)
   end case
@@ -173,7 +175,7 @@ end
 on ApplySpudBuds me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
     "1":
@@ -186,6 +188,8 @@ on ApplySpudBuds me, q, c
       lr = random(2)
     "2:nd and 3:rd":
       lr = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       lr = random(3)
   end case
@@ -458,7 +462,7 @@ end
 on ApplyCrossRoses me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
     "1":
@@ -471,6 +475,8 @@ on ApplyCrossRoses me, q, c
       lr = random(2)
     "2:nd and 3:rd":
       lr = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       lr = random(3)
   end case
@@ -629,7 +635,7 @@ end
 on ApplyCable me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
     "1":
@@ -642,6 +648,8 @@ on ApplyCable me, q, c
       lr = random(2)
     "2:nd and 3:rd":
       lr = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       lr = random(3)
   end case
@@ -748,7 +756,7 @@ end
 on ApplySmokeWeed me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       lr = random(3)
     "1":
@@ -761,6 +769,8 @@ on ApplySmokeWeed me, q, c
       lr = random(2)
     "2:nd and 3:rd":
       lr = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       lr = random(3)
   end case
@@ -1071,7 +1081,7 @@ end
 on ApplyMushroomColony me, q, c
   q2 = q + gRenderCameraTilePos.locH
   c2 = c + gRenderCameraTilePos.locV
-  case lrSup of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+  case lrSup of
     "All":
       layer = random(3)
     "1":
@@ -1084,6 +1094,8 @@ on ApplyMushroomColony me, q, c
       layer = random(2)
     "2:nd and 3:rd":
       layer = random(2)+1
+    "1:st and 3:rd":
+      lr = random(2)*2-1
     otherwise:
       layer = random(3)
   end case

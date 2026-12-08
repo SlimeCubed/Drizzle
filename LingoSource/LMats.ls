@@ -257,29 +257,26 @@ on LRenderPatternMaterial(l, nm, frntImg)
           "Pattern Chaos":
             octaves = 1
             effSeed = 1
+            validLayers = [1, 2, 3]
 
             repeat with op in eff.options
               case op[1] of
                 "Layers":
-                  case op[3] of--["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"]
+                  case op[3] of
                     "1":
-                      dmin = 1
-                      dmax = 1
+                      validLayers = [1]
                     "2":
-                      dmin = 2
-                      dmax = 2
+                      validLayers = [2]
                     "3":
-                      dmin = 3
-                      dmax = 3
+                      validLayers = [3]
                     "1:st and 2:nd":
-                      dmin = 1
-                      dmax = 2
+                      validLayers = [1, 2]
                     "2:nd and 3:rd":
-                      dmin = 2
-                      dmax = 3
+                      validLayers = [2, 3]
+                    "1:st and 3:rd":
+                      validLayers = [1, 3]
                     otherwise:
-                      dmin = 1
-                      dmax = 3
+                      validLayers = [1, 2, 3]
                   end case
 
                 "Noise Smoothness":
@@ -290,7 +287,7 @@ on LRenderPatternMaterial(l, nm, frntImg)
               end case
             end repeat
 
-            if (l >= dmin) and (l <= dmax) then
+            if validLayers.getPos(l) > 0 then
               chaosMtrx.add([eff.mtrx, octaves, effSeed])
             end if
         end case

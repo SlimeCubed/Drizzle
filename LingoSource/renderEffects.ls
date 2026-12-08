@@ -482,7 +482,7 @@ on initEffect me
   repeat with op in efopts
     case op[1] of 
       "Layers":
-        lrSup = ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"][["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd"].getPos(op[3])]
+        lrSup = ["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"][["All", "1", "2", "3", "1:st and 2:nd", "2:nd and 3:rd", "1:st and 3:rd"].getPos(op[3])]
       "Color":
         colr = [color(255, 0, 255), color(0, 255, 255), color(0, 255, 0)][["Color1", "Color2", "Dead"].getPos(op[3])]
         gdLayer = ["A", "B", "C"][["Color1", "Color2", "Dead"].getPos(op[3])]
